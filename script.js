@@ -5,19 +5,93 @@ const form = $("demandForm");
 let demands = loadDemands();
 
 function todayISO(){ const d = new Date(); d.setMinutes(d.getMinutes()-d.getTimezoneOffset()); return d.toISOString().slice(0,10); }
+
 function loadDemands(){
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
-    if(saved) return JSON.parse(saved);
-  } catch(error) { console.warn("Não foi possível ler os dados salvos.", error); }
+
+    if (saved !== null) {
+      const parsed = JSON.parse(saved);
+      if (Array.isArray(parsed)) return parsed;
+    }
+  } catch(error) {
+    console.warn("Não foi possível ler os dados salvos.", error);
+  }
+
   const today = new Date();
-  const plus = (n) => { const d = new Date(today); d.setDate(d.getDate()+n); return d.toISOString().slice(0,10); };
-  return [
-    {id:1,title:"Atualizar cadastro de fornecedor",requester:"Equipe administrativa",owner:"Ana",deadline:plus(3),priority:"Média",status:"Em andamento"},
-    {id:2,title:"Conferir documentação recebida",requester:"Setor financeiro",owner:"Bruno",deadline:plus(-1),priority:"Alta",status:"Pendente"},
-    {id:3,title:"Preparar relatório mensal",requester:"Coordenação",owner:"Carla",deadline:plus(5),priority:"Média",status:"Concluída"}
+  const plus = (n) => {
+    const d = new Date(today);
+    d.setDate(d.getDate() + n);
+    return d.toISOString().slice(0,10);
+  };
+
+  const examples = [
+    {
+      id: 1,
+      title: "Atualizar cadastro de fornecedor",
+      description: "Revisar informações cadastrais e atualizar os documentos dos fornecedores.",
+      requester: "Equipe administrativa",
+      owner: "Ana Souza",
+      sector: "Administrativo",
+      deadline: plus(3),
+      priority: "Média",
+      status: "Em andamento"
+    },
+    {
+      id: 2,
+      title: "Conferir documentação recebida",
+      description: "Verificar documentos recebidos e identificar possíveis pendências.",
+      requester: "Coordenação financeira",
+      owner: "Bruno Lima",
+      sector: "Financeiro",
+      deadline: plus(-2),
+      priority: "Alta",
+      status: "Pendente"
+    },
+    {
+      id: 3,
+      title: "Preparar relatório mensal",
+      description: "Consolidar informações e preparar relatório mensal de atividades.",
+      requester: "Gerência",
+      owner: "Carla Mendes",
+      sector: "Administrativo",
+      deadline: plus(2),
+      priority: "Média",
+      status: "Concluída"
+    },
+    {
+      id: 4,
+      title: "Automatizar controle de solicitações",
+      description: "Organizar o fluxo de solicitações e reduzir tarefas manuais.",
+      requester: "Equipe de tecnologia",
+      owner: "Diego Alves",
+      sector: "Tecnologia",
+      deadline: plus(5),
+      priority: "Alta",
+      status: "Em andamento"
+    },
+    {
+      id: 5,
+      title: "Atualizar planilha de pagamentos",
+      description: "Conferir lançamentos e atualizar os registros de pagamentos.",
+      requester: "Setor financeiro",
+      owner: "Mariana Costa",
+      sector: "Financeiro",
+      deadline: plus(1),
+      priority: "Baixa",
+      status: "Pendente"
+    }
   ];
+
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(examples));
+  } catch(error) {
+    console.warn("Não foi possível salvar os dados iniciais.", error);
+  }
+
+  return examples;
 }
+
 function save(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(demands)); }
 function isLate(d){ return d.status !== "Concluída" && d.deadline < todayISO(); }
 function formatDate(value){ if(!value) return "—"; return new Date(value+"T12:00:00").toLocaleDateString("pt-BR"); }
