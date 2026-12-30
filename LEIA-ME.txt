@@ -1,0 +1,21 @@
+PROJETO 02 — SISTEMA WEB DE CADASTRO DE DEMANDAS
+
+Como executar:
+1. Extraia todos os arquivos do ZIP para uma pasta.
+2. Abra a pasta.
+3. Dê dois cliques em index.html. O sistema abrirá no navegador.
+
+Arquivos:
+- index.html: estrutura da página.
+- style.css: aparência e layout.
+- script.js: cadastro, edição, exclusão, filtros e armazenamento local.
+
+Funcionalidades:
+- Cadastrar demandas com título, solicitante, responsável, prazo, prioridade e status.
+- Editar e excluir demandas.
+- Pesquisar e filtrar por status.
+- Indicadores automáticos de total, pendentes, em andamento e atrasadas.
+- Salvar os dados no localStorage do navegador.
+
+Observação:
+Este é um projeto demonstrativo de front-end. Os dados ficam salvos apenas no navegador utilizado; não há servidor, login ou banco de dados compartilhado. Os registros iniciais são fictícios.

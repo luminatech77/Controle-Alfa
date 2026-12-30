@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sistema simples para cadastro e acompanhamento de demandas.">
+  <title>Alfa | Painel de Controle</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">A</div>
+      <div><strong>Alfa</strong><span>PAINEL DE CONTROLE</span></div>
+    </div>
+    <div class="top-note"><span class="live-dot"></span> Ambiente de demonstração</div>
+    <div class="top-note"><span class="live-dot"></span> Lumina Tech</div>
+  </header>
+
+  <main class="container">
+    <section class="welcome">
+      <div>
+        <p class="eyebrow">GESTÃO E ORGANIZAÇÃO</p>
+        <h1>Controle de demandas</h1>
+        <p class="subtitle">Cadastre solicitações, acompanhe prazos e mantenha tudo organizado em um só lugar.</p>
+      </div>
+      <button class="primary-btn" id="newDemandBtn">＋ Nova demanda</button>
+    </section>
+
+    <!-- GRÁFICO E DISTRIBUIÇÃO -->
+<div class="chart-layout">
+
+  <!-- GRÁFICO -->
+  <section class="chart-card">
+    <div class="chart-heading">
+      <div>
+        <h2>Distribuição das demandas</h2>
+        <p>Acompanhe a situação das atividades</p>
+      </div>
+    </div>
+
+    <div class="chart-content">
+      <div class="donut-chart" id="donutChart">
+        <div class="donut-center">
+          <strong id="chartTotal">0</strong>
+          <span>DEMANDAS</span>
+        </div>
+      </div>
+
+      <div class="chart-legend">
+        <div><span class="legend-dot pending-dot"></span> Pendentes <strong id="chartPending">0</strong></div>
+        <div><span class="legend-dot progress-dot"></span> Em andamento <strong id="chartProgress">0</strong></div>
+        <div><span class="legend-dot done-dot"></span> Concluídas <strong id="chartDone">0</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DISTRIBUIÇÃO POR SETOR E RESPONSÁVEL -->
+  <section class="distribution-card">
+    <div class="chart-heading">
+      <div>
+        <h2>Pendências por equipe</h2>
+        <p>Acompanhe as atividades em aberto</p>
+      </div>
+    </div>
+
+    <div class="distribution-section">
+      <h3>Por setor</h3>
+      <div id="sectorSummary">
+        <p>Nenhuma pendência registrada.</p>
+      </div>
+    </div>
+
+    <div class="distribution-section">
+      <h3>Por responsável</h3>
+      <div id="ownerSummary">
+        <p>Nenhuma pendência registrada.</p>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+    <section class="panel">
+    <section class="stats" aria-label="Resumo das demandas">
+      <article class="stat-card"><span>Total de demandas</span><strong id="totalCount">0</strong><small>Registros cadastrados</small></article>
+      <article class="stat-card"><span>Pendentes</span><strong id="pendingCount">0</strong><small>Aguardando início</small></article>
+      <article class="stat-card"><span>Em andamento</span><strong id="progressCount">0</strong><small>Em execução</small></article>
+      <article class="stat-card">
+  <span>Concluídas</span>
+  <strong id="completedCount">0</strong>
+  <small>Demandas finalizadas</small>
+</article>
+      <article class="stat-card"><span>Atrasadas</span><strong id="lateCount">0</strong><small>Prazo ultrapassado</small></article>
+    </section>
+      <div class="panel-heading">
+        <div><h2>Demandas cadastradas</h2><p>Consulte e atualize as solicitações.</p></div>
+        <div class="filters">
+          <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Buscar demanda..."></label>
+          <select id="statusFilter" aria-label="Filtrar por status">
+            <option value="Todas">Todos os status</option>
+            <option value="Pendente">Pendente</option>
+            <option value="Em andamento">Em andamento</option>
+            <option value="Concluída">Concluída</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>DEMANDA</th><th>RESPONSÁVEL</th><th>PRAZO</th><th>PRIORIDADE</th><th>STATUS</th><th>AÇÕES</th></tr></thead>
+          <tbody id="demandsTable"></tbody>
+        </table>
+        <div class="empty-state" id="emptyState" hidden>
+          <div class="empty-icon">▤</div><strong>Nenhuma demanda encontrada</strong><p>Cadastre uma nova demanda para começar.</p>
+        </div>
+      </div>
+      <div class="panel-footer"><span id="resultCount">0 demandas</span><span>Os dados ficam salvos neste navegador.</span></div>
+    </section>
+
+    <footer>Projeto de portfólio • HTML, CSS e JavaScript</footer>
+  </main>
+
+  <dialog id="demandDialog">
+    <form id="demandForm" method="dialog">
+      <div class="dialog-heading"><div><p class="eyebrow">NOVO REGISTRO</p><h2 id="dialogTitle">Cadastrar demanda</h2></div><button type="button" class="close-btn" id="closeDialog" aria-label="Fechar">×</button></div>
+      <input type="hidden" id="demandId">
+      <label for="title">Título da demanda *</label>
+      <input id="title" name="title" maxlength="90" placeholder="Ex.: Atualizar cadastro de fornecedor" required>
+      <label for="description">Descrição da demanda</label>
+
+<textarea
+  id="description"
+  name="description"
+  rows="4"
+  maxlength="500"
+  placeholder="Descreva o que precisa ser realizado..."
+></textarea>
+     <div class="form-grid">
+  <div>
+    <label for="requester">Solicitante</label>
+    <input id="requester" maxlength="60" placeholder="Nome do Solicitante">
+  </div>
+
+  <div>
+    <label for="owner">Responsável *</label>
+    <input id="owner" maxlength="60" placeholder="Quem fará a tarefa" required>
+  </div>
+
+  <div>
+    <label for="sector">Setor *</label>
+    <input id="sector" maxlength="60" placeholder="Ex.: Financeiro" required>
+  </div>
+
+  <div>
+    <label for="deadline">Prazo *</label>
+    <input id="deadline" type="date" required>
+  </div>
+
+  <div>
+    <label for="priority">Prioridade</label>
+    <select id="priority">
+      <option>Baixa</option>
+      <option selected>Média</option>
+      <option>Alta</option>
+    </select>
+  </div>
+</div>
+      <label for="status">Status</label>
+      <select id="status"><option>Pendente</option><option>Em andamento</option><option>Concluída</option></select>
+      <div class="form-actions"><button type="button" class="secondary-btn" id="cancelBtn">Cancelar</button><button type="submit" class="primary-btn">Salvar demanda</button></div>
+      <p class="form-hint">* Campos obrigatórios.</p>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
